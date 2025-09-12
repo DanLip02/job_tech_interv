@@ -43,3 +43,24 @@ def RLE(s):
     result.append(s[-1] + (str(count) if count > 1 else ''))
 
     return ''.join(result)
+
+
+def check(row: list):
+    counter = 0
+    max_seat = 0
+    for seat in row:
+        if seat == 0:
+            counter += 1
+        else:
+            if max_seat < counter:
+                max_seat = counter
+
+            counter = 0
+
+    if max_seat % 2:
+        return max_seat // 2
+    else:
+        if row[0] == 1 or row[-1] == 1:
+            return max_seat // 2 + 1
+        else:
+            return max_seat
