@@ -1,0 +1,23 @@
+
+orders
++----------------+
+| order_id       |
+| date_time      |
+| amount         |
+| customer_id    |
++----------------+
+
+customer
++----------------+
+| customer_id    |
+| fio            |
+| age            |
++----------------+
+
+Вернуть таблицу, содержащую покупателей в возрасте от 35 до 40 лет и имеющих минимум 5 покупок.
+
+SELECT c.customer_id, c.fio, c.age from customer c
+JOIN orders o ON c.customer_id = o.customer_id
+WHERE c.age >= 35 AND c.age <= 40
+GROUP BY c.customer_id, c.age, c.fio
+HAVING COUNT(o.order_id) >= 5

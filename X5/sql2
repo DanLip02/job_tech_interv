@@ -1,0 +1,5 @@
+Для каждого посетителя найти максимальный интервал между последовательными заказами в днях.
+
+
+SELECT o.customer_id, MAX(DATEDIFF(date_prev, date_time)) AS max_interval
+FROM (SELECT customer_id, date_time , LAG(date_time) OVER (PARTITION BY customer_id ORDER BY date_time) AS date_prev FROM order) o
