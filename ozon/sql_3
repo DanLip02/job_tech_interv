@@ -1,0 +1,29 @@
+Есть 2 таблицы, надо вывести топ 3 покуателей с каждого города за 2025 год
+
+
+WITH customer_sales AS (
+    SELECT
+        c.customer_id,
+        c.customer_name,
+        c.city,
+        SUM(o.amount) AS total_amount
+    FROM customers c
+    JOIN orders o
+      ON c.customer_id = o.customer_id
+    WHERE YEAR(o.order_date) = 2025
+    GROUP BY c.customer_id, c.customer_name, c.city
+),
+ranked_sales AS (
+    SELECT
+        *,
+        ROW_NUMBER() OVER (PARTITION BY city ORDER BY total_amount DESC) AS rn
+    FROM customer_sales
+)
+SELECT
+    customer_id,
+    customer_name,
+    city,
+    total_amount
+FROM ranked_sales
+WHERE rn <= 3
+ORDER BY city, total_amount DESC;
